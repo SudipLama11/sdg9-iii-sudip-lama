@@ -7,7 +7,7 @@ SDG 9: Industry, Innovation and Infrastructure
 ## AI Tool Used
 ChatGPT (OpenAI)
 
-
+## 1. Key Prompts and Their Uses
 
 | No. | Prompt / Request | How AI Helped |
 |---|---|---|
