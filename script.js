@@ -6,8 +6,10 @@ const categoryFilter = document.getElementById("category-filter");
 const sortSelect = document.getElementById("sort-select");
 const resultsCount = document.getElementById("results-count");
 const emptyMessage = document.getElementById("empty-message");
+const reportForm = document.getElementById("report-form");
+const formMessage = document.getElementById("form-message");
 
-// Load data from data.json
+// Load saved reports and original data
 fetch("data.json")
     .then(response => {
         if (!response.ok) {
@@ -16,18 +18,30 @@ fetch("data.json")
         return response.json();
     })
     .then(data => {
-        problems = data;
+        const savedProblems = JSON.parse(
+            localStorage.getItem("infraTrackReports")
+        ) || [];
+
+        const savedFavourites = JSON.parse(
+            localStorage.getItem("infraTrackFavourites")
+        ) || [];
+
+        problems = [...data, ...savedProblems];
+
+        problems.forEach(problem => {
+            problem.favourite = savedFavourites.includes(problem.id);
+        });
+
         filterProblems();
     })
     .catch(error => {
         container.textContent = "Unable to load infrastructure data.";
     });
 
-// Display problems
+// Display problems and summary
 function displayProblems(data) {
     container.innerHTML = "";
 
-    // Update summary statistics
     document.getElementById("total-problems").textContent = data.length;
 
     document.getElementById("high-problems").textContent =
@@ -40,20 +54,25 @@ function displayProblems(data) {
     document.getElementById("total-households").textContent =
         totalHouseholds;
 
-    // Display problem cards
     data.forEach(problem => {
-        container.innerHTML += `
-            <article class="road-card">
-                <h3>${problem.location}</h3>
-                <p><b>Category:</b> ${problem.type}</p>
-                <p><b>Problem:</b> ${problem.problem}</p>
-                <p><b>Severity:</b> ${problem.severity}</p>
-                <p><b>Affected Households:</b> ${problem.households}</p>
-                <p><b>Distance:</b> ${problem.distance}</p>
-                <p><b>Description:</b> ${problem.description}</p>
-                <p><b>Date:</b> ${problem.date}</p>
-            </article>
+        const card = document.createElement("article");
+        card.className = "road-card";
+
+        card.innerHTML = `
+            <h3>${problem.location}</h3>
+            <p><b>Category:</b> ${problem.type}</p>
+            <p><b>Problem:</b> ${problem.problem}</p>
+            <p><b>Severity:</b> ${problem.severity}</p>
+            <p><b>Affected Households:</b> ${problem.households}</p>
+            <p><b>Distance:</b> ${problem.distance || "Not provided"}</p>
+            <p><b>Description:</b> ${problem.description}</p>
+            <p><b>Date:</b> ${problem.date}</p>
+            <button class="favourite-btn" data-id="${problem.id}">
+                ${problem.favourite ? "★ Remove Favourite" : "☆ Add Favourite"}
+            </button>
         `;
+
+        container.appendChild(card);
     });
 
     resultsCount.textContent =
@@ -95,7 +114,78 @@ function filterProblems() {
     displayProblems(filtered);
 }
 
-// Event listeners
+// Search and filter events
 searchInput.addEventListener("input", filterProblems);
 categoryFilter.addEventListener("change", filterProblems);
 sortSelect.addEventListener("change", filterProblems);
+
+// Favourite buttons using event delegation
+container.addEventListener("click", function(event) {
+    if (event.target.classList.contains("favourite-btn")) {
+        const id = Number(event.target.dataset.id);
+
+        const problem = problems.find(item => item.id === id);
+
+        if (problem) {
+            problem.favourite = !problem.favourite;
+
+            const favourites = problems
+                .filter(item => item.favourite)
+                .map(item => item.id);
+
+            localStorage.setItem(
+                "infraTrackFavourites",
+                JSON.stringify(favourites)
+            );
+
+            filterProblems();
+        }
+    }
+});
+
+// Report form
+reportForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const location = document.getElementById("road-name").value.trim();
+    const type = document.getElementById("road-location").value;
+    const severity = document.getElementById("road-condition").value;
+    const households = Number(document.getElementById("road-length").value);
+    const description = document.getElementById("road-description").value.trim();
+
+    if (!location || !type || !severity || households < 1 || !description) {
+        formMessage.textContent = "Please complete all fields correctly.";
+        return;
+    }
+
+    const newProblem = {
+        id: Date.now(),
+        location: location,
+        type: type,
+        problem: description,
+        severity: severity,
+        households: households,
+        distance: "Not provided",
+        description: description,
+        source: "Website report",
+        date: new Date().toISOString().split("T")[0],
+        favourite: false
+    };
+
+    problems.push(newProblem);
+
+    const savedReports = problems.filter(
+        problem => problem.source === "Website report"
+    );
+
+    localStorage.setItem(
+        "infraTrackReports",
+        JSON.stringify(savedReports)
+    );
+
+    reportForm.reset();
+
+    formMessage.textContent = "Your report was submitted successfully!";
+
+    filterProblems();
+});

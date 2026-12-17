@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="InfraTrack tracks local road, internet and electricity problems in Ward 5, Lisankhupakhar.">
     <title>InfraTrack | SDG 9</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -22,43 +23,64 @@
     <section class="hero" id="home">
         <h1>Building Better Infrastructure</h1>
         <p>Tracking road, internet and electricity problems in Ward 5, Lisankhupakhar.</p>
-        <a href="#problems"><button>Explore Problems</button></a>
+        <a class="button-link" href="#problems">Explore Problems</a>
     </section>
 
     <section id="about">
         <h2>About Our Project</h2>
         <p>
             InfraTrack supports Sustainable Development Goal 9:
-            Industry, Innovation and Infrastructure.
-            It highlights local infrastructure challenges and
-            helps communities understand problems affecting daily life.
+            Industry, Innovation and Infrastructure. It highlights
+            local infrastructure challenges affecting daily life
+            in Ward No. 5, Lisankhupakhar Rural Municipality.
         </p>
     </section>
 
     <section id="problems">
-        <h2>Infrastructure Problems</h2>
+        <h2>Infrastructure Categories</h2>
 
         <div class="stats">
-            <div class="stat-card">
+            <article class="stat-card">
                 <h3>Roads</h3>
                 <p>Damaged roads and poor drainage</p>
-            </div>
+            </article>
 
-            <div class="stat-card">
+            <article class="stat-card">
                 <h3>Internet</h3>
                 <p>Weak signals and unstable connections</p>
-            </div>
+            </article>
 
-            <div class="stat-card">
+            <article class="stat-card">
                 <h3>Electricity</h3>
                 <p>Power cuts and voltage problems</p>
-            </div>
+            </article>
+        </div>
+
+        <h2>Local Problem Summary</h2>
+
+        <div class="summary">
+            <article class="stat-card">
+                <h3>Total Problems</h3>
+                <p id="total-problems">0</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>High Severity</h3>
+                <p id="high-problems">0</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Affected Households</h3>
+                <p id="total-households">0</p>
+            </article>
         </div>
 
         <h2>Reported Local Issues</h2>
 
-        <input type="text" id="search-input" placeholder="Search problems...">
+        <label for="search-input">Search problems</label>
+        <input type="search" id="search-input" placeholder="Search by location or problem...">
 
+        <label for="category-filter">Filter by category</label>
         <select id="category-filter">
             <option value="all">All Categories</option>
             <option value="Road">Road</option>
@@ -66,21 +88,23 @@
             <option value="Electricity">Electricity</option>
         </select>
 
+        <label for="sort-select">Sort by affected households</label>
         <select id="sort-select">
             <option value="default">Default Order</option>
-            <option value="low-high">Households: Low to High</option>
-            <option value="high-low">Households: High to Low</option>
+            <option value="low-high">Low to High</option>
+            <option value="high-low">High to Low</option>
         </select>
 
-        <p id="results-count"></p>
+        <p id="results-count" aria-live="polite"></p>
         <div class="road-container" id="road-container"></div>
-        <p id="empty-message"></p>
+        <p id="empty-message" aria-live="polite"></p>
     </section>
 
     <section id="report">
         <h2>Report an Infrastructure Problem</h2>
 
         <form id="report-form">
+
             <label for="road-name">Location Name</label>
             <input type="text" id="road-name" required>
 
@@ -107,7 +131,8 @@
             <textarea id="road-description" required></textarea>
 
             <button type="submit">Submit Report</button>
-            <p id="form-message"></p>
+
+            <p id="form-message" aria-live="polite"></p>
         </form>
     </section>
 </main>
@@ -115,6 +140,7 @@
 <footer>
     <p>InfraTrack | SDG 9 | Ward No. 5, Lisankhupakhar</p>
 </footer>
+
 <script src="script.js"></script>
 </body>
 </html>
