@@ -11,7 +11,7 @@ const emptyMessage = document.getElementById("empty-message");
 fetch("data.json")
     .then(response => {
         if (!response.ok) {
-            throw new Error("Data could not be loaded");
+            throw new Error("Data loading failed");
         }
         return response.json();
     })
@@ -20,13 +20,27 @@ fetch("data.json")
         filterProblems();
     })
     .catch(error => {
-        container.innerHTML = "Unable to load infrastructure data.";
+        container.textContent = "Unable to load infrastructure data.";
     });
 
 // Display problems
 function displayProblems(data) {
     container.innerHTML = "";
 
+    // Update summary statistics
+    document.getElementById("total-problems").textContent = data.length;
+
+    document.getElementById("high-problems").textContent =
+        data.filter(problem => problem.severity === "High").length;
+
+    const totalHouseholds = data.reduce(
+        (total, problem) => total + Number(problem.households), 0
+    );
+
+    document.getElementById("total-households").textContent =
+        totalHouseholds;
+
+    // Display problem cards
     data.forEach(problem => {
         container.innerHTML += `
             <article class="road-card">
@@ -42,13 +56,12 @@ function displayProblems(data) {
         `;
     });
 
-    resultsCount.textContent = `Showing ${data.length} of ${problems.length} problems`;
+    resultsCount.textContent =
+        `Showing ${data.length} of ${problems.length} problems`;
 
-    if (data.length === 0) {
-        emptyMessage.textContent = "No matching problems found.";
-    } else {
-        emptyMessage.textContent = "";
-    }
+    emptyMessage.textContent = data.length === 0
+        ? "No matching problems found."
+        : "";
 }
 
 // Search, filter and sort
@@ -82,11 +95,7 @@ function filterProblems() {
     displayProblems(filtered);
 }
 
-// Search while typing
+// Event listeners
 searchInput.addEventListener("input", filterProblems);
-
-// Filter by category
 categoryFilter.addEventListener("change", filterProblems);
-
-// Sort by households
 sortSelect.addEventListener("change", filterProblems);
