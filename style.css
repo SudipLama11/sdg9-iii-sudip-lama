@@ -1,0 +1,93 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+header, footer {
+    background: #123047;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    margin-top: 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+section {
+    padding: 30px 8%;
+}
+
+.hero {
+    background: #ccfbf1;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+h1, h2 {
+    margin-bottom: 15px;
+}
+
+button {
+    background: #0f766e;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.road-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.road-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+    .stats, .road-container {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        display: inline-block;
+    }
+}
