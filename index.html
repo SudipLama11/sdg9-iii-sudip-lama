@@ -1,0 +1,160 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="InfraTrack - Local Road Infrastructure Tracker">
+
+    <title>InfraTrack | SDG 9</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Infra<span>Track.</span></h2>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#explore">Explore</a></li>
+                <li><a href="#report">Report</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Building Better Roads,<br>
+                    <span>Building Better Communities.</span>
+                </h1>
+
+                <p>Explore local road conditions and help create
+                   safer and smarter communities.</p>
+
+                <a href="#explore" class="btn">Explore Roads →</a>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+            <article>
+                <h2 id="total-records">0</h2>
+                <p>Total Roads</p>
+            </article>
+
+            <article>
+                <h2 id="good-roads">0</h2>
+                <p>Good Roads</p>
+            </article>
+
+            <article>
+                <h2 id="damaged-roads">0</h2>
+                <p>Damaged Roads</p>
+            </article>
+
+            <article>
+                <h2 id="total-areas">0</h2>
+                <p>Areas Covered</p>
+            </article>
+        </section>
+
+        <!-- About SDG -->
+        <section id="about" class="about">
+            <h2>About <span>SDG 9</span></h2>
+
+            <p>
+                Sustainable Development Goal 9 focuses on building
+                resilient infrastructure, promoting sustainable
+                industries and encouraging innovation.
+            </p>
+
+            <p>
+                InfraTrack helps local people explore road conditions
+                and understand infrastructure problems in their community.
+            </p>
+        </section>
+
+        <!-- Explore Roads -->
+        <section id="explore" class="explore">
+            <h2>Explore Local Roads</h2>
+
+            <div class="filters">
+                <input type="search" id="search-input"
+                    placeholder="Search road or location...">
+
+                <select id="category-filter">
+                    <option value="all">All Conditions</option>
+                    <option value="Good">Good</option>
+                    <option value="Moderate">Moderate</option>
+                    <option value="Poor">Poor</option>
+                </select>
+
+                <select id="sort-select">
+                    <option value="default">Default Order</option>
+                    <option value="low-high">Shortest First</option>
+                    <option value="high-low">Longest First</option>
+                </select>
+            </div>
+
+            <p id="results-count">Loading roads...</p>
+            <p id="summary-stat"></p>
+
+            <div id="road-container" class="road-grid">
+                <!-- Road cards generated using JavaScript -->
+            </div>
+
+            <p id="empty-message" hidden>No roads found!</p>
+        </section>
+
+        <!-- Report Form -->
+        <section id="report" class="report">
+            <h2>Report a Road Issue</h2>
+
+            <form id="report-form">
+
+                <label for="road-name">Road Name</label>
+                <input type="text" id="road-name" required>
+
+                <label for="road-location">Location / Ward</label>
+                <input type="text" id="road-location" required>
+
+                <label for="road-condition">Road Condition</label>
+                <select id="road-condition" required>
+                    <option value="">Select Condition</option>
+                    <option value="Good">Good</option>
+                    <option value="Moderate">Moderate</option>
+                    <option value="Poor">Poor</option>
+                </select>
+
+                <label for="road-length">Road Length (KM)</label>
+                <input type="number" id="road-length"
+                    min="0.01" step="0.01" required>
+
+                <label for="road-description">Description</label>
+                <textarea id="road-description" required></textarea>
+
+                <button type="submit">Submit Report</button>
+
+                <p id="form-message" aria-live="polite"></p>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <h3>InfraTrack.</h3>
+        <p>SDG 9 - Industry, Innovation and Infrastructure</p>
+        <p>© 2026 InfraTrack | Web Technology Assignment</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+```
