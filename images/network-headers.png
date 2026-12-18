@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<!-- saved from url=(0073)https://sudiplama11.github.io/sdg9-iii-sudip-lama/?utm_source=chatgpt.com -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="InfraTrack tracks local road, internet and electricity problems in Ward 5, Lisankhupakhar.">
+    <title>InfraTrack | SDG 9</title>
+    <link rel="stylesheet" href="./network-headers_files/style.css">
+</head>
+<body>
+
+<header>
+    <h2>InfraTrack</h2>
+    <nav>
+        <a href="https://sudiplama11.github.io/sdg9-iii-sudip-lama/?utm_source=chatgpt.com#home">Home</a>
+        <a href="https://sudiplama11.github.io/sdg9-iii-sudip-lama/?utm_source=chatgpt.com#about">About</a>
+        <a href="https://sudiplama11.github.io/sdg9-iii-sudip-lama/?utm_source=chatgpt.com#problems">Problems</a>
+        <a href="https://sudiplama11.github.io/sdg9-iii-sudip-lama/?utm_source=chatgpt.com#report">Report</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero" id="home">
+        <h1>Building Better Infrastructure</h1>
+        <p>Tracking road, internet and electricity problems in Ward 5, Lisankhupakhar.</p>
+        <a class="button-link" href="https://sudiplama11.github.io/sdg9-iii-sudip-lama/?utm_source=chatgpt.com#problems">Explore Problems</a>
+    </section>
+
+    <section id="about">
+        <h2>About Our Project</h2>
+        <p>
+            InfraTrack supports Sustainable Development Goal 9:
+            Industry, Innovation and Infrastructure. It highlights
+            local infrastructure challenges affecting daily life
+            in Ward No. 5, Lisankhupakhar Rural Municipality.
+        </p>
+    </section>
+
+    <section id="problems">
+        <h2>Infrastructure Categories</h2>
+
+        <div class="stats">
+            <article class="stat-card">
+                <h3>Roads</h3>
+                <p>Damaged roads and poor drainage</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Internet</h3>
+                <p>Weak signals and unstable connections</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Electricity</h3>
+                <p>Power cuts and voltage problems</p>
+            </article>
+        </div>
+
+        <h2>Local Problem Summary</h2>
+
+        <div class="summary">
+            <article class="stat-card">
+                <h3>Total Problems</h3>
+                <p id="total-problems">16</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>High Severity</h3>
+                <p id="high-problems">8</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Affected Households</h3>
+                <p id="total-households">1489</p>
+            </article>
+        </div>
+
+        <h2>Reported Local Issues</h2>
+
+        <label for="search-input">Search problems</label>
+        <input type="search" id="search-input" placeholder="Search by location or problem...">
+
+        <label for="category-filter">Filter by category</label>
+        <select id="category-filter" fdprocessedid="oqvym">
+            <option value="all">All Categories</option>
+            <option value="Road">Road</option>
+            <option value="Internet">Internet</option>
+            <option value="Electricity">Electricity</option>
+        </select>
+
+        <label for="sort-select">Sort by affected households</label>
+        <select id="sort-select" fdprocessedid="45n6l">
+            <option value="default">Default Order</option>
+            <option value="low-high">Low to High</option>
+            <option value="high-low">High to Low</option>
+        </select>
+
+        <p id="results-count" aria-live="polite">Showing 16 of 16 problems</p>
+        <div class="road-container" id="road-container"><article class="road-card">
+            <h3>Jethal Bazaar – Mudhe Link Road</h3>
+            <p><b>Category:</b> Road</p>
+            <p><b>Problem:</b> Severe potholes, mudslides, and lack of drainage</p>
+            <p><b>Severity:</b> High</p>
+            <p><b>Affected Households:</b> 185</p>
+            <p><b>Distance:</b> 3.2 km</p>
+            <p><b>Description:</b> The earthen road becomes nearly impassable during monsoon due to waterlogging and minor landslides.</p>
+            <p><b>Date:</b> 2026-12-15</p>
+            <button class="favourite-btn" data-id="1" fdprocessedid="8yyky">
+                ☆ Add Favourite
+            </button>
+        </article><article class="road-card">
+            <h3>Jethal Ward Office &amp; School Area</h3>
+            <p><b>Category:</b> Internet</p>
+            <p><b>Problem:</b> Unstable fiber connection and frequent packet loss</p>
+            <p><b>Severity:</b> Medium</p>
+            <p><b>Affected Households:</b> 95</p>
+            <p><b>Distance:</b> 1.5 km radius</p>
+            <p><b>Description:</b> Residents, students, and ward staff experience slow speeds and sudden internet disconnections.</p>
+            <p><b>Date:</b> 2026-12-15</p>
+            <button class="favourite-btn" data-id="2" fdprocessedid="fluf1e">
+                ☆ Add Favourite
+            </button>
+        </article><article class="road-card">
+            <h3>Tamakhubari Tole</h3>
+            <p><b>Category:</b> Electricity</p>
+            <p><b>Problem:</b> Low voltage and frequent tripping</p>
+            <p><b>Severity:</b> High</p>
+            <p><b>Affected Households:</b> 72</p>
+            <p><b>Distance:</b> 2.0 km distribution line</p>
+            <p><b>Description:</b> An overloaded transformer causes voltage drops during evening hours.</p>
+            <p><b>Date:</b> 2026-12-16</p>
+            <button class="favourite-btn" data-id="3" fdprocessedid="lfkye">
+                ☆ Add Favourite
+            </button>
+        </article><article class="road-card">
+            <h3>Barna Settlement Access Track</h3>
+            <p><b>Category:</b> Road</p>
+            <p><b>Problem:</b> Narrow and eroded agricultural track</p>
+            <p><b>Severity:</b> Medium</p>
+            <p><b>Affected Households:</b> 54</p>
+            <p><b>Distance:</b> 1.8 km</p>
+            <p><b>Description:</b> Soil erosion has narrowed the track, making transportation of agricultural products difficult.</p>
+            <p><b>Date:</b> 2026-12-16</p>
+            <button class="favourite-btn" data-id="4" fdprocessedid="52i57a">
+                ☆ Add Favourite
+            </button>
+        </article><article class="road-card">
+            <h3>Upper Jethal Ridge</h3>
+            <p><b>Category:</b> Internet</p>
+            <p><b>Problem:</b> Weak mobile data signal and lack of FTTH coverage</p>
+            <p><b>Severity:</b> High</p>
+            <p><b>Affected Households:</b> 110</p>
+            <p><b>Distance:</b> 2.5 km</p>
+            <p><b>Description:</b> Households rely on weak mobile signals, making online classes and digital banking unreliable.</p>
+            <p><b>Date:</b> 2026-12-17</p>
+            <button class="favourite-btn" data-id="5" fdprocessedid="ikz3vc">
+                ☆ Add Favourite
+            </button>
+        </article><article class="road-card">
+            <h3>Jethal – Attarpur Feeder Line</h3>
+            <p><b>Category:</b> Electricity</p>
+            <p><b>Problem:</b> Leaning utility poles and sagging wires</p>
+            <p><b>Severity:</b> Medium</p>
+            <p><b>Affected Households:</b> 130</p>
+            <p><b>Distance:</b> 2.8 km</p>
+            <p><b>Description:</b> Aging wooden poles and tree branches cause power interruptions and safety hazards.</p>
+            <p><b>Date:</b> 2026-12-17</p>
+            <button class="favourite-btn" data-id="6" fdprocessedid="nfefyp">
+                ☆ Add Favourite
+            </button>
+        </article><article class="road-card">
+            <h3>Nigale – Jethal Border Section</h3>
+            <p><b>Category:</b> Road</p>
+            <p><b>Problem:</b> Slippery gravel slope and blocked drains</p>
+            <p><b>Severity:</b> High</p>
+            <p><b>Affected Households:</b> 140</p>
+            <p><b>Distance:</b> 2.1 km</p>
+            <p><b>Description:</b> Heavy rainfall washes away gravel, making the road unsafe for vehicles and ambulances.</p>
+            <p><b>Date:</b> 2026-12-17</p>
+            <button class="favourite-btn" data-id="7" fdprocessedid="03nt6f">
+                ☆ Add Favourite
+            </button>
+        </article><article class="road-card">
+            <h3>Jethal Health Post Vicinity</h3>
+            <p><b>Category:</b> Internet</p>
+            <p><b>Problem:</b> Frequent router and gateway outages</p>
+            <p><b>Severity:</b> High</p>
+            <p><b>Affected Households:</b> 65</p>
+            <p><b>Distance:</b> 1.0 km radius</p>
+            <p><b>Description:</b> Lack of backup power at the ISP distribution box causes internet blackouts.</p>
+            <p><b>Date:</b> 2026-12-17</p>
+            <button class="favourite-btn" data-id="8" fdprocessedid="1syjeg">
+                ☆ Add Favourite
+            </button>
+        </article><article class="road-card">
+            <h3>Deurali Tole</h3>
+            <p><b>Category:</b> Electricity</p>
+            <p><b>Problem:</b> Broken insulators and phase failure</p>
+            <p><b>Severity:</b> Medium</p>
+            <p><b>Affected Households:</b> 48</p>
+            <p><b>Distance:</b> 1.4 km distribution line</p>
+            <p><b>Description:</b> Damaged insulators cause power cuts that can take several days to repair.</p>
+            <p><b>Date:</b> 2026-12-17</p>
+            <button class="favourite-btn" data-id="9" fdprocessedid="6wtd4l">
+                ☆ Add Favourite
+            </button>
+        </article><article class="road-card">
+            <h3>Jethal – Pakhar Khola Footbridge Approach</h3>
+            <p><b>Category:</b> Road</p>
+            <p><b>Problem:</b> Landslide debris blocking the road</p>
+            <p><b>Severity:</b> High</p>
+            <p><b>Affected Households:</b> 160</p>
+            <p><b>Distance:</b> 0.8 km</p>
+            <p><b>Description:</b> Loose soil and boulders periodically slide onto the approach road, disrupting vehicle connectivity.</p>
+            <p><b>Date:</b> 2026-12-17</p>
+            <button class="favourite-btn" data-id="10" fdprocessedid="u6j5iq">
+                ☆ Add Favourite
+            </button>
+        </article><article class="road-card">
+            <h3>Lower Jethal Agricultural Pocket</h3>
+            <p><b>Category:</b> Internet</p>
+            <p><b>Problem:</b> No fiber coverage and weak mobile data</p>
+            <p><b>Severity:</b> Medium</p>
+            <p><b>Affected Households:</b> 82</p>
+            <p><b>Distance:</b> 2.3 km</p>
+            <p><b>Description:</b> Farmers lack reliable internet to check market prices and use digital payment services.</p>
+            <p><b>Date:</b> 2026-12-17</p>
+            <button class="favourite-btn" data-id="11" fdprocessedid="3shk8r">
+                ☆ Add Favourite
+            </button>
+        </article><article class="road-card">
+            <h3>Chautara Danda Settlement</h3>
+            <p><b>Category:</b> Electricity</p>
+            <p><b>Problem:</b> Exposed and low-hanging electrical wires</p>
+            <p><b>Severity:</b> High</p>
+            <p><b>Affected Households:</b> 38</p>
+            <p><b>Distance:</b> 0.9 km</p>
+            <p><b>Description:</b> Sagging service cables near roofs and trees create potential electrocution risks.</p>
+            <p><b>Date:</b> 2026-12-17</p>
+            <button class="favourite-btn" data-id="12" fdprocessedid="5s32r">
+                ☆ Add Favourite
+            </button>
+        </article><article class="road-card">
+            <h3>Jethal Secondary School Access Road</h3>
+            <p><b>Category:</b> Road</p>
+            <p><b>Problem:</b> Muddy footpath and narrow culvert</p>
+            <p><b>Severity:</b> Medium</p>
+            <p><b>Affected Households:</b> 115</p>
+            <p><b>Distance:</b> 1.2 km</p>
+            <p><b>Description:</b> Students face unsafe walking conditions due to slippery mud and an overflowing culvert.</p>
+            <p><b>Date:</b> 2026-12-17</p>
+            <button class="favourite-btn" data-id="13" fdprocessedid="p753yw">
+                ☆ Add Favourite
+            </button>
+        </article><article class="road-card">
+            <h3>Gairi Gaun</h3>
+            <p><b>Category:</b> Internet</p>
+            <p><b>Problem:</b> High latency and slow internet during evenings</p>
+            <p><b>Severity:</b> Low</p>
+            <p><b>Affected Households:</b> 45</p>
+            <p><b>Distance:</b> 1.1 km</p>
+            <p><b>Description:</b> Shared wireless connections become congested between 6 PM and 10 PM.</p>
+            <p><b>Date:</b> 2026-12-17</p>
+            <button class="favourite-btn" data-id="14" fdprocessedid="6ahlmnk">
+                ☆ Add Favourite
+            </button>
+        </article><article class="road-card">
+            <h3>Khola Gaun Irrigation &amp; Mill Area</h3>
+            <p><b>Category:</b> Electricity</p>
+            <p><b>Problem:</b> Inconsistent three-phase electricity supply</p>
+            <p><b>Severity:</b> Medium</p>
+            <p><b>Affected Households:</b> 60</p>
+            <p><b>Distance:</b> 1.7 km</p>
+            <p><b>Description:</b> Voltage fluctuations and outages disrupt grain mills and cold-storage units.</p>
+            <p><b>Date:</b> 2026-12-17</p>
+            <button class="favourite-btn" data-id="15" fdprocessedid="22iu9t">
+                ☆ Add Favourite
+            </button>
+        </article><article class="road-card">
+            <h3>Thulo Danda – Jethal Ridge Trail</h3>
+            <p><b>Category:</b> Road</p>
+            <p><b>Problem:</b> Severe track erosion and lack of gabion walls</p>
+            <p><b>Severity:</b> High</p>
+            <p><b>Affected Households:</b> 90</p>
+            <p><b>Distance:</b> 2.6 km</p>
+            <p><b>Description:</b> Flash runoff creates deep gullies, forcing villagers to carry goods manually.</p>
+            <p><b>Date:</b> 2026-12-17</p>
+            <button class="favourite-btn" data-id="16" fdprocessedid="woecbe">
+                ☆ Add Favourite
+            </button>
+        </article></div>
+        <p id="empty-message" aria-live="polite"></p>
+    </section>
+
+    <section id="report">
+        <h2>Report an Infrastructure Problem</h2>
+
+        <form id="report-form">
+
+            <label for="road-name">Location Name</label>
+            <input type="text" id="road-name" required="" fdprocessedid="ctvcxr">
+
+            <label for="road-location">Problem Type</label>
+            <select id="road-location" required="" fdprocessedid="w7967j">
+                <option value="">Choose category</option>
+                <option value="Road">Road</option>
+                <option value="Internet">Internet</option>
+                <option value="Electricity">Electricity</option>
+            </select>
+
+            <label for="road-condition">Severity</label>
+            <select id="road-condition" required="" fdprocessedid="xjz77mg">
+                <option value="">Choose severity</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <label for="road-length">Affected Households</label>
+            <input type="number" id="road-length" min="1" required="" fdprocessedid="3g9olr">
+
+            <label for="road-description">Description</label>
+            <textarea id="road-description" required=""></textarea>
+
+            <button type="submit" fdprocessedid="n0xvhr">Submit Report</button>
+
+            <p id="form-message" aria-live="polite"></p>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>InfraTrack | SDG 9 | Ward No. 5, Lisankhupakhar</p>
+</footer>
+
+<script src="./network-headers_files/script.js.download"></script>
+
+<span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>
